@@ -1127,3 +1127,15 @@ body.modal-open .ui-peek { display: none; }
   transform: rotate(-3deg);
   pointer-events: none;
 }
+.dlg-hide {
+  width: 26px;
+  height: 22px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.02);
+  color: #6d675e;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.dlg-hide:hover { color: var(--amber-soft); border-color: rgba(224,164,90,.35); }

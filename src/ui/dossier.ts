@@ -124,6 +124,11 @@ export class DossierUI {
     if (this.rootEl) this.renderNav();
   }
 
+  markUpdated(pageId: string): void {
+    this.newPages.add(pageId);
+    if (this.rootEl) this.renderNav();
+  }
+
   unreadCount(): number {
     return this.newPages.size;
   }

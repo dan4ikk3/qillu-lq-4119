@@ -56,6 +56,7 @@ app.innerHTML =
   '<section class="dialogue" id="dialogue" role="log" aria-live="polite">' +
   '<div class="dlg-top"><div class="dlg-speaker agent"><span class="pip"></span><span></span></div>' +
   '<div class="dlg-mood"></div><div class="dlg-spacer"></div>' +
+  '<button class="dlg-hide" type="button" aria-label="Скрыть интерфейс" title="Скрыть интерфейс (H)">—</button>' +
   '<button class="dlg-audio" type="button" aria-label="Повторить реплику">' +
   '<span class="wave"><i></i><i></i><i></i><i></i></span><span class="audio-label">ПОВТОРИТЬ</span></button></div>' +
   '<div class="dlg-cue is-hidden"></div>' +
@@ -285,6 +286,24 @@ class Game {
     toast('Досье · добавлено: ' + names.join(', '));
   }
 
+  private noteDossierFlags(flags: string[] | undefined): void {
+    if (!flags?.length) return;
+    const pages = new Set<string>();
+    for (const flag of flags) {
+      if (flag === 'origin_done') pages.add('personal');
+      if (flag === 'nt_done' || flag === 'qillu_done') pages.add('career');
+      if (flag === 'health_known') pages.add('medical');
+      if (flag === 'family_known') pages.add('family');
+      if (flag === 'hair_done' || flag === 'fear_done') pages.add('personal');
+      if (flag === 'incident_page') pages.add('incident');
+      if (flag === 'analysis_page') pages.add('analysis');
+    }
+    if (!pages.size) return;
+    for (const p of pages) dossier.markUpdated(p);
+    hud.setDossierBadge(dossier.unreadCount());
+    toast('Досье дополнено.');
+  }
+
   private effect(name: Choice['effect'] | DialogueNode['effect']): void {
     if (!name) return;
     scene.pulse(name);
@@ -318,6 +337,7 @@ class Game {
     if (firstVisit) {
       state.data.seen.push(id);
       state.addFlags(node.sets);
+      this.noteDossierFlags(node.sets);
       if (node.trust) state.addTrust(node.trust);
       if (node.pressure) state.addPressure(node.pressure);
       this.applyUnlocks(node.unlock);
@@ -358,6 +378,7 @@ class Game {
     const key = choice.id ?? this.currentId + ':' + (node.choices?.indexOf(choice) ?? 0);
     if (!state.data.usedChoices.includes(key)) state.data.usedChoices.push(key);
     state.addFlags(choice.sets);
+    this.noteDossierFlags(choice.sets);
     if (choice.trust) state.addTrust(choice.trust);
     if (choice.pressure) state.addPressure(choice.pressure);
     this.applyUnlocks(choice.unlock);
@@ -514,6 +535,7 @@ class Game {
 
 const game = new Game();
 document.getElementById('uiPeek')?.addEventListener('click', () => game.toggleUI());
+document.getElementById('dlgHide')?.addEventListener('click', () => game.toggleUI());
 
 // ── QA / preview hooks ──
 const params = new URLSearchParams(window.location.search);
