@@ -23,7 +23,6 @@
 | `coin.png` | `Resources/Textures/Objects/Misc/coins.rsi/coinGold_1.png` |
 | `door-blast.png` | `Resources/Textures/Structures/Doors/Airlocks/Standard/airlock-blastdoor.rsi/closed.png` (кроп направления) |
 | `switch-frame.png`, `switch-base.png`, `switch-off.png`, `switch-button.png` | `Resources/Textures/Structures/Wallmounts/switch-frame.rsi/`, `switch.rsi/` (кроп направления) |
-| `vent-big.png` | `Resources/Textures/Structures/Piping/Atmospherics/vent.rsi/vent_off.png` (один кадр, увеличен) |
 | `camera.png` | `Resources/Textures/Structures/Wallmounts/camera.rsi/camera.png` |
 | `plant.png` | `Resources/Textures/Structures/Furniture/potted_plants.rsi/plant-05.png` |
 | `dirtlight.png` | `Resources/Textures/Decals/dirty.rsi/dirtlight.png` |

@@ -112,20 +112,6 @@ export function roomMarkup(): string {
     <text x="146" y="390" font-family="monospace" font-size="10" fill="#5e707c" opacity=".55">OBS-4C / REC</text>
   </g>
 
-  <!-- одна большая вентиляция -->
-  <g transform="translate(760 72)">
-    <rect x="-10" y="-10" width="200" height="180" rx="4" fill="#05070a" stroke="#232c35" stroke-width="2"/>
-    <rect x="0" y="0" width="180" height="160" fill="#0a0e12" stroke="#3b4751" stroke-width="2"/>
-    <image href="./assets/textures/vent-big.png" x="10" y="10" width="160" height="140" style="image-rendering:pixelated" opacity=".9"/>
-    <rect x="6" y="150" width="168" height="5" fill="#05070a"/>
-    <g fill="#39434d">
-      <circle cx="-1" cy="-1" r="3"/><circle cx="181" cy="-1" r="3"/>
-      <circle cx="-1" cy="161" r="3"/><circle cx="181" cy="161" r="3"/>
-    </g>
-    <text x="0" y="176" font-family="monospace" font-size="6" fill="#59646e" letter-spacing="2">VENT · DECK -4</text>
-    <path d="M-10 170 H190" stroke="#111820" stroke-width="1" opacity=".8"/>
-  </g>
-
   <!-- дверь: тяжёлый шлюз, настоящие текстуры -->
   <g class="door-zone">
     <rect x="1214" y="98" width="330" height="454" rx="3" fill="#05070a" stroke="#2a333c" stroke-width="2"/>
