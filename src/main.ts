@@ -320,7 +320,14 @@ class Game {
   goTo(id: string): void {
     let returning = false;
     if (id === '@return') {
-      id = this.returnNode ?? this.lastHub;
+      const base = this.returnNode ?? this.lastHub;
+      const baseNode = dialogue.nodes[base];
+      const alreadySeen = state.data.seen.includes(base);
+      if (alreadySeen && baseNode && !baseNode.choices?.length && baseNode.next && baseNode.next !== '@return') {
+        id = baseNode.next;
+      } else {
+        id = base;
+      }
       returning = true;
     }
     if (returning) this.returnNode = null;
