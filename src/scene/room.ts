@@ -139,7 +139,7 @@ export function roomMarkup(): string {
     </g>
     <!-- номер и трафарет -->
     <text x="1408" y="486" font-family="monospace" font-size="26" fill="#5d6a75" opacity=".45" letter-spacing="4">4-C</text>
-    <text x="1248" y="530" font-family="monospace" font-size="7" fill="#5d6a75" opacity=".6" letter-spacing="1">QILLU SECTOR LUST · DECK -4 · AIRLOCK 04</text>
+    <text x="1248" y="530" font-family="monospace" font-size="7" fill="#5d6a75" opacity=".6" letter-spacing="1">QILLU SECTOR · DECK -4 · AIRLOCK 04</text>
     <!-- ручка -->
     <path d="M1446 300 V380" stroke="#12171d" stroke-width="10" stroke-linecap="round"/>
     <path d="M1446 300 V380" stroke="#4c5864" stroke-width="2" stroke-linecap="round" opacity=".6"/>

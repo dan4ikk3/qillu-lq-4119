@@ -26,7 +26,7 @@ export class TitleUI {
     this.root.classList.remove('is-leaving');
     this.root.innerHTML =
       '<div class="title-top"><span class="qillu-line">QILLU · СЛЕДСТВЕННОЕ УПРАВЛЕНИЕ</span>' +
-      '<span>СЕКТОР LUST · 01.12.3026</span></div>' +
+      '<span>СЕКТОР QILLU · 01.12.3026</span></div>' +
       '<img class="title-mark" src="/assets/textures/qillu-mark.png" alt="">' +
       '<div class="title-inner">' +
       '<div class="title-eyebrow">ИНТЕРАКТИВНАЯ СЦЕНА · SPACE STATION 14 / LUST STATION</div>' +
