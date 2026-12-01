@@ -21,7 +21,6 @@
 | `id-qillu.png` | `Resources/Textures/_Lust/Objects/Misc/id_cards_qillu.rsi/default.png` |
 | `briefcase.png` | `Resources/Textures/Objects/Storage/Briefcases/briefcase_brown.rsi/icon.png` |
 | `coin.png` | `Resources/Textures/Objects/Misc/coins.rsi/coinGold_1.png` |
-| `stamp-qillu.png`, `stamp-lawyer.png`, `stamp-deny.png` | `Resources/Textures/Objects/Misc/stamps.rsi/`, `.../bureaucracy.rsi/` |
 | `door-blast.png` | `Resources/Textures/Structures/Doors/Airlocks/Standard/airlock-blastdoor.rsi/closed.png` (кроп направления) |
 | `switch-frame.png`, `switch-base.png`, `switch-off.png`, `switch-button.png` | `Resources/Textures/Structures/Wallmounts/switch-frame.rsi/`, `switch.rsi/` (кроп направления) |
 | `vent.png` | `Resources/Textures/Structures/Piping/Atmospherics/vent.rsi/vent_off.png` |

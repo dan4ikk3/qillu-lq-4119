@@ -32,7 +32,7 @@ npm install
 npm run dev      # локальная разработка
 npm run build    # tsc -b && vite build -> dist/
 npm run preview  # предпросмотр собранной версии
-npm run check:dialogue  # проверка графа диалога
+npm run check:dialogue  # проверка графа диалога (Node 22+)
 ```
 
 Требуется Node.js 20+.
