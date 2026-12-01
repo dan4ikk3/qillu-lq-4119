@@ -60,11 +60,8 @@ export class MenuUI {
       '</div></div>' +
       '<div class="menu-section"><h3>О ПРОЕКТЕ</h3><div class="credits-text">' +
       'Фанатская интерактивная сцена во вселенной <b>Space Station 14 / Lust Station</b>. ' +
-      'Оригинальный код и илLustрации — <b>qillu-lq-4119</b>. Спрайты предметов и атмосферные звуки — ' +
-      'из репозитория <b>makura-games/lust-station</b> (CC-BY-SA 3.0, см. ATTRIBUTION.md). ' +
-      'Проект не является официальным продуктом Qillu, Makura Games или Space Wizards Federation.<br><br>' +
-      'Озвучка: предзаписанные дорожки не подключены. Сцена использует тональные речевые сигналы и ' +
-      'остаётся полностью работоспособной офлайн. TTS-запросы во время игры не выполняются.' +
+      'Оригинальный код и иллюстрации — <b>qillu-lq-4119</b>. Спрайты предметов и атмосферные звуки — ' +
+      'из репозитория <b>makura-games/lust-station</b> (CC-BY-SA 3.0, см. ATTRIBUTION.md).' +
       '</div></div>' +
       '<div class="menu-actions">' +
       (inGame
