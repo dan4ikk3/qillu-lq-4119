@@ -1,0 +1,18 @@
+{
+  "name": "qillu-lq-4119",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "LQ-4119 — интерактивная допросная сцена во вселенной Space Station 14 (Lust Station)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "check:dialogue": "node --experimental-strip-types scripts/check-dialogue.ts"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+_work/
+_assets/
+*.local
+.DS_Store
+qa*.mjs
+scripts/*.pytsconfig.tsbuildinfo
