@@ -130,3 +130,11 @@
 
 body.reduced-motion .title-screen::after,
 body.reduced-motion .light-cone::after { animation: none; }
+@media (max-width: 560px) {
+  .hud-brand-text { display: none; }
+  .hud { padding: 0 8px; }
+  .hud-brand img { width: 28px; height: 28px; }
+  .hud-btn { padding: 0 7px; }
+  .dialogue { padding: 12px 12px 10px; }
+  .dlg-text { font-size: 15px; }
+}
