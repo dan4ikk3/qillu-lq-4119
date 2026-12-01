@@ -936,7 +936,7 @@ body.qa-instant *, body.qa-instant *::before, body.qa-instant *::after {
   top: 210px;
   width: 560px;
   height: 690px;
-  z-index: 2;
+  z-index: 0;
   opacity: .9;
   filter: blur(.6px) brightness(.72);
 }

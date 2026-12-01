@@ -41,7 +41,13 @@
   height: 100%;
   display: block;
 }
-.table-svg { z-index: 1; }
+.table {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
 .room { z-index: 0; }
 
 .wall-tex {

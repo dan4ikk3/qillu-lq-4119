@@ -26,8 +26,8 @@ app.innerHTML =
   '<div class="viewport" id="viewport">' +
   '<div class="world" id="world">' +
   '<div class="layer layer-back"><div class="wall-tex"></div>' + roomMarkup() + '</div>' +
-  '<div class="layer layer-mid"><div class="andre-shadow"><img src="/assets/textures/andre-shadow.png" alt=""></div></div>' +
-  '<div class="layer layer-fore">' + tableMarkup() + '<div class="steam"><i></i><i></i><i></i></div><div class="table-objects" id="objects"></div>' +
+  '<div class="layer layer-mid"></div>' +
+  '<div class="layer layer-fore"><div class="andre-shadow"><img src="/assets/textures/andre-shadow.png" alt=""></div>' + tableMarkup() + '<div class="steam"><i></i><i></i><i></i></div><div class="table-objects" id="objects"></div>' +
   '<div class="lamp-wrap">' + lampMarkup() + '</div></div>' +
   '<div class="layer layer-light"><div class="lamp-glow"></div><div class="cold-fill"></div>' +
   '<div class="light-cone light-cone-edge"></div><div class="light-cone"></div>' +
