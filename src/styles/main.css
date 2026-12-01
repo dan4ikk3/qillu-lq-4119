@@ -1068,8 +1068,10 @@ body[data-wound='1'] .hand-cut { opacity: .9; }
 
 /* ── скрытие интерфейса ───────────────────────────────────── */
 body.ui-hidden .hud,
-body.ui-hidden .dialogue-shell { opacity: 0; pointer-events: none; }
-body.ui-hidden .ui-peek { opacity: 1; pointer-events: auto; }
+body.ui-hidden .dialogue-shell { opacity: 0; visibility: hidden; pointer-events: none; }
+body.ui-hidden .hud *,
+body.ui-hidden .dialogue-shell * { pointer-events: none !important; }
+body.ui-hidden .ui-peek { opacity: 1; visibility: visible; pointer-events: auto; }
 .ui-peek {
   position: fixed;
   right: 14px;
@@ -1149,3 +1151,7 @@ body.modal-open .ui-peek { display: none; }
   .noise { opacity: .03; }
   .scanlines { opacity: .25; }
 }
+body.modal-open .hud *,
+body.modal-open .dialogue * { pointer-events: none !important; }
+body.modal-open .hud,
+body.modal-open .dialogue { pointer-events: none !important; }

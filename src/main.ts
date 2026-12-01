@@ -169,6 +169,7 @@ class Game {
   private returnNode: string | null = null;
   private started = false;
   private currentId = '';
+  private inputLocked = false;
 
   constructor() {
     this.renderObjects();
@@ -177,6 +178,7 @@ class Game {
   }
 
   private showTitle(): void {
+    this.inputLocked = false;
     title.show(summary());
     hud.setVisible(false);
     dialogueUi.setVisible(false);
@@ -205,6 +207,7 @@ class Game {
     hud.setChapter(chapterOf(state));
     dialogueUi.setVisible(true);
     this.started = true;
+    this.inputLocked = false;
     this.lastHub = 'hub1';
     this.returnNode = null;
     void audio.init();
@@ -232,12 +235,13 @@ class Game {
   }
 
   openDossier(fromEnding = false): void {
-    if (!this.started && !fromEnding) return;
+    if ((!this.started && !fromEnding) || modal.isOpen()) return;
     hud.setDossierBadge(0);
     dossier.open('cover');
   }
 
   openMenu(fromTitle = false): void {
+    if (modal.isOpen()) return;
     menu.open(
       { ...settings },
       this.started && !fromTitle,
@@ -257,7 +261,8 @@ class Game {
 
   replay(): void {
     const node = dialogue.nodes[this.currentId];
-    if (!node) return;
+    if (!node || modal.isOpen()) return;
+    dialogueUi.replay();
     audio.playLine(node.id, node.speaker);
     dialogueUi.setAudioState(settings.muted ? 'muted' : 'playing');
     window.setTimeout(() => {
@@ -361,9 +366,12 @@ class Game {
   }
 
   advance(): void {
+    if (!this.started || this.inputLocked || modal.isOpen() || document.body.classList.contains('ending-open')) return;
     const node = dialogue.nodes[this.currentId];
     if (!node) return;
     if (node.choices?.length) return;
+    this.inputLocked = true;
+    window.setTimeout(() => { this.inputLocked = false; }, 180);
     if (node.next) {
       this.goTo(node.next);
       return;
@@ -374,8 +382,11 @@ class Game {
   }
 
   choose(choice: Choice): void {
+    if (!this.started || this.inputLocked || modal.isOpen() || document.body.classList.contains('ending-open')) return;
     const node = dialogue.nodes[this.currentId];
     if (!node) return;
+    this.inputLocked = true;
+    window.setTimeout(() => { this.inputLocked = false; }, 180);
     const key = choice.id ?? this.currentId + ':' + (node.choices?.indexOf(choice) ?? 0);
     if (!state.data.usedChoices.includes(key)) state.data.usedChoices.push(key);
     state.addFlags(choice.sets);
@@ -413,7 +424,7 @@ class Game {
   private picking = false;
 
   openObject(obj: SceneObject): void {
-    if (this.picking || scene.suppressedClick()) return;
+    if (!this.started || this.inputLocked || this.picking || modal.isOpen() || document.body.classList.contains('ending-open') || scene.suppressedClick()) return;
     const btn = document.querySelector<HTMLElement>('.scene-object[data-id="' + obj.id + '"]');
     if (!btn) {
       if (obj.id === 'dossier') {

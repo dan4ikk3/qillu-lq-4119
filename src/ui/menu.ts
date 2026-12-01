@@ -34,7 +34,7 @@ export class MenuUI {
       '<h2>' + (inGame ? 'Пауза' : 'Настройки') + '</h2>' +
       '<div class="menu-sub">QILLU · LQ-4119 · КОМНАТА 4-С</div>' +
       '<div class="menu-section"><h3>ЗВУК И ТЕКСТ</h3>' +
-      toggle('Звук сцены', 'Гул лампы, вентиляция, сигналы', !settings.muted, 'muted') +
+      toggle('Звук сцены', 'Гул лампы, станции, сигналы', !settings.muted, 'muted') +
       toggle('Речевые сигналы', 'Короткие тональные метки вместо озвучки', settings.voice, 'voice') +
       toggle('Параллакс', 'Лёгкое движение сцены за курсором', settings.parallax, 'parallax') +
       toggle('Уменьшить движение', 'Без мерцания, пыли и анимации', settings.reducedMotion, 'reduced') +

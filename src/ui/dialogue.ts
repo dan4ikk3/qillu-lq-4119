@@ -51,6 +51,7 @@ export class DialogueUI {
   private typeTimer = 0;
   private fullText = '';
   private node: DialogueNode | null = null;
+  private currentChoices: UiChoice[] = [];
   private speed: 'slow' | 'normal' | 'fast' | 'instant' = 'normal';
   private reduced = false;
   private onTypingDone: (() => void) | null = null;
@@ -96,6 +97,10 @@ export class DialogueUI {
     });
   }
 
+  isTyping(): boolean {
+    return this.typing;
+  }
+
   setSpeed(speed: 'slow' | 'normal' | 'fast' | 'instant'): void {
     this.speed = speed;
   }
@@ -111,6 +116,7 @@ export class DialogueUI {
   show(node: DialogueNode, choices: UiChoice[]): void {
     this.node = node;
     this.fullText = node.text;
+    this.currentChoices = choices;
     this.choicesEl.innerHTML = '';
     this.continueBtn.classList.add('is-hidden');
     this.hintEl.classList.add('is-hidden');
@@ -129,6 +135,26 @@ export class DialogueUI {
       else {
         this.continueBtn.classList.remove('is-hidden');
         this.continueBtn.innerHTML = node.ending
+          ? 'ЗАВЕРШИТЬ <span class="arrow">→</span>'
+          : 'ПРОДОЛЖИТЬ <span class="arrow">→</span>';
+        this.hintEl.classList.remove('is-hidden');
+      }
+    });
+  }
+
+  replay(): void {
+    if (!this.node) return;
+    if (this.typing) this.finishTyping();
+    const choices = this.currentChoices;
+    this.choicesEl.classList.add('is-hidden');
+    this.continueBtn.classList.add('is-hidden');
+    this.hintEl.classList.add('is-hidden');
+    this.root.scrollTop = 0;
+    this.startTyping(this.fullText, () => {
+      if (choices.length) this.renderChoices(choices);
+      else {
+        this.continueBtn.classList.remove('is-hidden');
+        this.continueBtn.innerHTML = this.node?.ending
           ? 'ЗАВЕРШИТЬ <span class="arrow">→</span>'
           : 'ПРОДОЛЖИТЬ <span class="arrow">→</span>';
         this.hintEl.classList.remove('is-hidden');
