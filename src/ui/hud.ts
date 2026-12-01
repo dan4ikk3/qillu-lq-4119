@@ -32,9 +32,13 @@ export class HudUI {
 
   update(state: GameState): void {
     this.clockEl.textContent = state.data.clock;
-    document.querySelectorAll('.room-clock').forEach((el) => {
-      el.textContent = state.data.clock;
-    });
+    const parts = state.data.clock.split(':').map((n) => Number(n) || 0);
+    const hh = parts[0] ?? 0;
+    const mm = parts[1] ?? 0;
+    const hourAngle = ((hh % 12) + mm / 60) * 30;
+    const minuteAngle = mm * 6;
+    document.querySelectorAll('.wall-clock-hour').forEach((el) => el.setAttribute('transform', 'rotate(' + hourAngle.toFixed(1) + ')'));
+    document.querySelectorAll('.wall-clock-minute').forEach((el) => el.setAttribute('transform', 'rotate(' + minuteAngle.toFixed(1) + ')'));
   }
 
   setChapter(chapter: string): void {

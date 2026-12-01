@@ -13,10 +13,9 @@ interface Particle {
 export class Scene {
   private viewport: HTMLElement;
   private world: HTMLElement;
+  private layers: Array<{ el: HTMLElement; depth: number }> = [];
   private dust: HTMLCanvasElement;
-  private grain: HTMLCanvasElement;
   private dctx: CanvasRenderingContext2D | null;
-  private gctx: CanvasRenderingContext2D | null;
   private particles: Particle[] = [];
   private scale = 1;
   private camX = 0;
@@ -35,21 +34,26 @@ export class Scene {
   private dragging = false;
   private moved = 0;
   private suppressUntil = 0;
-  private light = 1;
-  private flickerUntil = 0;
   private lastFrame = 0;
+  private lastRender = 0;
   private raf = 0;
   private portrait = false;
   private reduced = false;
-  private lastGrain = 0;
+  private parallax = false;
+  private lastCamX = 9999;
+  private lastCamY = 9999;
 
-  constructor(viewport: HTMLElement, world: HTMLElement, dust: HTMLCanvasElement, grain: HTMLCanvasElement) {
+  constructor(viewport: HTMLElement, world: HTMLElement, dust: HTMLCanvasElement) {
     this.viewport = viewport;
     this.world = world;
+    this.layers = [
+      { el: viewport.querySelector<HTMLElement>('.layer-back')!, depth: 0.12 },
+      { el: viewport.querySelector<HTMLElement>('.layer-mid')!, depth: 0.32 },
+      { el: viewport.querySelector<HTMLElement>('.layer-fore')!, depth: 0.66 },
+      { el: viewport.querySelector<HTMLElement>('.layer-light')!, depth: 0.66 },
+    ].filter((l) => !!l.el);
     this.dust = dust;
-    this.grain = grain;
     this.dctx = dust.getContext('2d');
-    this.gctx = grain.getContext('2d');
     this.reduced = document.body.classList.contains('reduced-motion');
     this.initParticles();
     this.bind();
@@ -58,8 +62,8 @@ export class Scene {
   }
 
   private initParticles(): void {
-    this.particles = Array.from({ length: 74 }, () => ({
-      x: 300 + Math.random() * 1000,
+    this.particles = Array.from({ length: 42 }, () => ({
+      x: 120 + Math.random() * 1360,
       y: 280 + Math.random() * 420,
       r: 0.5 + Math.random() * 1.7,
       speed: 0.03 + Math.random() * 0.16,
@@ -120,6 +124,14 @@ export class Scene {
     return performance.now() < this.suppressUntil;
   }
 
+  setParallax(on: boolean): void {
+    this.parallax = on;
+    if (!on) {
+      this.lookX = 0;
+      this.lookY = 0;
+    }
+  }
+
   setReducedMotion(reduced: boolean): void {
     this.reduced = reduced;
     if (reduced) this.drawDust(0, true);
@@ -134,18 +146,17 @@ export class Scene {
     this.scale = base * 1.07;
     this.baseX = this.portrait ? -140 : 0;
     this.world.style.setProperty('--scale', this.scale.toFixed(4));
-    this.grain.width = 320;
-    this.grain.height = 180;
     this.dctx?.clearRect(0, 0, this.dust.width, this.dust.height);
     this.drawDust(0, true);
   }
 
   pulse(effect: SceneEffect): void {
-    const now = performance.now();
     switch (effect) {
       case 'flicker':
-        this.flickerUntil = now + 420;
-        this.light = 0.35;
+        this.viewport.classList.remove('lamp-flicker');
+        void this.viewport.offsetWidth;
+        this.viewport.classList.add('lamp-flicker');
+        setTimeout(() => this.viewport.classList.remove('lamp-flicker'), 600);
         break;
       case 'shake':
         this.viewport.classList.remove('shake');
@@ -171,7 +182,6 @@ export class Scene {
         setTimeout(() => this.viewport.classList.remove('shake'), 380);
         break;
       case 'pulse':
-        this.light = 1.25;
         break;
       case 'siren':
         this.viewport.classList.add('siren');
@@ -183,40 +193,38 @@ export class Scene {
   }
 
   private frame = (time: number): void => {
+    if (document.hidden) {
+      this.raf = requestAnimationFrame(this.frame);
+      return;
+    }
     const dt = Math.min(48, time - this.lastFrame || 16);
     this.lastFrame = time;
+    if (time - this.lastRender < 33) {
+      this.raf = requestAnimationFrame(this.frame);
+      return;
+    }
+    this.lastRender = time;
 
-    const idleX = Math.sin(time / 6400) * 2.6 + Math.sin(time / 2110) * 0.7;
-    const idleY = Math.cos(time / 7700) * 1.8;
-    this.targetX = this.baseX + this.lookX + this.pointerX * 10 + idleX;
-    this.targetY = this.lookY + this.pointerY * 7 + idleY;
+    const idleX = this.parallax ? Math.sin(time / 6400) * 2.2 : 0;
+    const idleY = this.parallax ? Math.cos(time / 7700) * 1.4 : 0;
+    this.targetX = this.baseX + this.lookX + (this.parallax ? this.pointerX * 10 + idleX : 0);
+    this.targetY = this.lookY + (this.parallax ? this.pointerY * 7 + idleY : 0);
 
     const ease = this.reduced ? 1 : Math.min(1, dt / 110);
     this.camX += (this.targetX - this.camX) * ease;
     this.camY += (this.targetY - this.camY) * ease;
 
-    this.world.style.setProperty('--cam-x', this.camX.toFixed(2) + 'px');
-    this.world.style.setProperty('--cam-y', this.camY.toFixed(2) + 'px');
-    this.world.style.setProperty('--tilt-x', clamp(-this.pointerY * 0.28 - this.lookY * 0.006, -0.45, 0.45).toFixed(3) + 'deg');
-    this.world.style.setProperty('--tilt-y', clamp(this.pointerX * 0.4 + this.lookX * 0.007, -0.6, 0.6).toFixed(3) + 'deg');
-    this.world.style.setProperty('--shadow-x', (-this.camX * 0.55 + this.pointerX * 7).toFixed(2) + 'px');
-    this.world.style.setProperty('--shadow-y', (-this.camY * 0.35 + this.pointerY * 3).toFixed(2) + 'px');
+    if (Math.abs(this.camX - this.lastCamX) > 0.08 || Math.abs(this.camY - this.lastCamY) > 0.08) {
+      this.lastCamX = this.camX;
+      this.lastCamY = this.camY;
+      for (const layer of this.layers) {
+        layer.el.style.transform = 'translate3d(' + (this.camX * layer.depth).toFixed(2) + 'px,' + (this.camY * layer.depth).toFixed(2) + 'px,0)';
+      }
+    }
 
     // мерцание лампы: медленный дрейф + редкие провалы
-    let targetLight = 0.94 + Math.sin(time / 420) * 0.012 + Math.sin(time / 97) * 0.008;
-    if (time < this.flickerUntil) targetLight *= 0.45;
-    else if (!this.reduced && Math.random() < 0.0025) {
-      this.flickerUntil = time + 90;
-      targetLight *= 0.55;
-    }
-    this.light += (targetLight - this.light) * (this.reduced ? 1 : 0.28);
-    this.world.style.setProperty('--light', clamp(this.light, 0.3, 1.25).toFixed(3));
 
     if (!this.reduced) this.drawDust(dt, false);
-    if (time - this.lastGrain > 95) {
-      this.lastGrain = time;
-      this.drawGrain();
-    }
     this.raf = requestAnimationFrame(this.frame);
   };
 
@@ -232,10 +240,10 @@ export class Scene {
         p.x += Math.sin(p.phase) * 0.18 - this.camX * 0.0015;
         if (p.y < 230) {
           p.y = 700;
-          p.x = 300 + Math.random() * 1000;
+          p.x = 120 + Math.random() * 1360;
         }
-        if (p.x < 240) p.x = 1360;
-        if (p.x > 1380) p.x = 250;
+        if (p.x < 80) p.x = 1520;
+        if (p.x > 1540) p.x = 100;
       }
       const lit = clamp(1 - Math.abs(p.x - 800) / 620, 0, 1) * clamp(1 - Math.abs(p.y - 480) / 380, 0, 1);
       const a = p.alpha * (0.35 + lit * 0.8);
@@ -245,22 +253,6 @@ export class Scene {
       ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
-  }
-
-  private drawGrain(): void {
-    const ctx = this.gctx;
-    if (!ctx) return;
-    const { width, height } = this.grain;
-    const img = ctx.createImageData(width, height);
-    const data = img.data;
-    for (let i = 0; i < data.length; i += 4) {
-      const v = Math.random() * 255;
-      data[i] = v;
-      data[i + 1] = v;
-      data[i + 2] = v;
-      data[i + 3] = Math.random() < 0.5 ? 22 : 0;
-    }
-    ctx.putImageData(img, 0, 0);
   }
 
   destroy(): void {

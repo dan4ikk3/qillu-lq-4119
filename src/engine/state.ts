@@ -32,6 +32,7 @@ export interface Settings {
   reducedMotion: boolean;
   textSpeed: 'slow' | 'normal' | 'fast' | 'instant';
   voice: boolean;
+  parallax: boolean;
 }
 
 const SETTINGS_KEY = 'lq4119.settings.v1';
@@ -92,6 +93,7 @@ export function loadSettings(): Settings {
       matchMedia('(prefers-reduced-motion: reduce)').matches,
     textSpeed: 'normal',
     voice: true,
+    parallax: false,
   };
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);

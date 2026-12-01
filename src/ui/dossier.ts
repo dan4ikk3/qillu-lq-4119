@@ -7,10 +7,10 @@ import type { ModalManager } from './modal';
 import type { AudioEngine } from '../engine/audio';
 
 const HEADERS: Record<string, string> = {
-  legal: '/assets/textures/header-legal.png',
-  invest: '/assets/textures/header-invest.png',
-  med: '/assets/textures/header-med.png',
-  court: '/assets/textures/header-court.png',
+  legal: '/assets/textures/header-legal-ink.png',
+  invest: '/assets/textures/header-invest-ink.png',
+  med: '/assets/textures/header-med-ink.png',
+  court: '/assets/textures/header-court-ink.png',
 };
 
 function paragraphs(raw: string): string {

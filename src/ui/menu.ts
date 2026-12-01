@@ -36,6 +36,7 @@ export class MenuUI {
       '<div class="menu-section"><h3>ЗВУК И ТЕКСТ</h3>' +
       toggle('Звук сцены', 'Гул лампы, вентиляция, сигналы', !settings.muted, 'muted') +
       toggle('Речевые сигналы', 'Короткие тональные метки вместо озвучки', settings.voice, 'voice') +
+      toggle('Параллакс', 'Лёгкое движение сцены за курсором', settings.parallax, 'parallax') +
       toggle('Уменьшить движение', 'Без мерцания, пыли и анимации', settings.reducedMotion, 'reduced') +
       '<div class="setting-row"><div><span class="lbl">Скорость текста</span><span class="sub">Печать реплик</span></div>' +
       '<div class="segmented" data-speed>' +

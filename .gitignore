@@ -5,4 +5,5 @@ _assets/
 *.local
 .DS_Store
 qa*.mjs
-scripts/*.pytsconfig.tsbuildinfo
+scripts/*.py
+tsconfig.tsbuildinfo

@@ -338,7 +338,7 @@ button { font: inherit; color: inherit; }
   right: 0;
   bottom: 0;
   z-index: 40;
-  padding: 0 clamp(0px, 2.6vw, 44px) clamp(10px, 2.4vh, 24px);
+  padding: 0 clamp(0px, 2vw, 34px) clamp(28px, 5vh, 52px);
   pointer-events: none;
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
@@ -354,15 +354,15 @@ button { font: inherit; color: inherit; }
 }
 .dialogue {
   position: relative;
-  max-width: 1240px;
+  max-width: 1100px;
   margin: 0 auto;
   max-height: min(62vh, 560px);
   overflow-y: auto;
   overscroll-behavior: contain;
   pointer-events: auto;
-  padding: clamp(12px, 1.25vw, 17px) clamp(18px, 2.2vw, 30px) clamp(10px, 1.2vw, 14px);
+  padding: clamp(16px, 1.5vw, 21px) clamp(22px, 2.5vw, 34px) clamp(13px, 1.3vw, 18px);
   background:
-    linear-gradient(180deg, rgba(12, 13, 16, 0.94), rgba(6, 7, 9, 0.975)),
+    linear-gradient(180deg, rgba(12, 13, 16, 0.78), rgba(6, 7, 9, 0.9)),
     radial-gradient(ellipse at 20% 0%, rgba(181, 108, 240, 0.08), transparent 60%);
   border-top: 1px solid rgba(224, 164, 90, 0.22);
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
@@ -439,10 +439,10 @@ button { font: inherit; color: inherit; }
 @keyframes wave { 0%, 100% { height: 3px; } 50% { height: 9px; } }
 
 .dlg-text {
-  font-size: clamp(15px, 1.1vw, 17px);
-  line-height: 1.52;
+  font-size: clamp(16px, 1.13vw, 18px);
+  line-height: 1.66;
   color: #e3dbcc;
-  max-width: 1040px;
+  max-width: 880px;
   min-height: 1.6em;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -705,16 +705,6 @@ button { font: inherit; color: inherit; }
   z-index: 6;
   pointer-events: none;
   mix-blend-mode: screen;
-}
-.grain-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 8;
-  pointer-events: none;
-  opacity: 0.055;
-  mix-blend-mode: overlay;
 }
 body.modal-open .viewport { cursor: default; }
 
@@ -1048,28 +1038,26 @@ body[data-wound='1'] .hand-cut { opacity: .9; }
 /* ── Андре в тени за столом (спрайт-референс) ─────────────── */
 .andre-shadow {
   position: absolute;
-  left: 600px;
-  top: 268px;
-  width: 400px;
-  height: 400px;
+  left: 680px;
+  top: 296px;
+  width: 240px;
+  height: 240px;
   z-index: 2;
-  opacity: .88;
+  opacity: .9;
   pointer-events: none;
-  filter: brightness(0.06) saturate(.4) blur(2.4px)
-    drop-shadow(0 0 20px rgba(255, 180, 110, 0.18));
-  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
   animation: andre-shadow-breathe 8.5s ease-in-out infinite;
 }
-.andre-shadow img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.andre-shadow img { width: 100%; height: 100%; display: block; image-rendering: auto; }
 @keyframes andre-shadow-breathe {
-  0%, 100% { transform: translateY(0) scale(1); filter: brightness(.06) saturate(.4) blur(2.4px) drop-shadow(0 0 20px rgba(255,180,110,.18)); }
-  50% { transform: translateY(2px) scale(1.004); filter: brightness(.08) saturate(.42) blur(2.3px) drop-shadow(0 0 24px rgba(255,190,120,.22)); }
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(2px) scale(1.004); }
 }
 body.reduced-motion .andre-shadow { animation: none; }
 
 /* ── пар от кружки ────────────────────────────────────────── */
-.steam { position: absolute; left: 1370px; top: 500px; width: 90px; height: 180px; z-index: 21; pointer-events: none; filter: blur(4px); }
-.steam i { position: absolute; bottom: 0; width: 10px; height: 80px; border-radius: 50%; background: linear-gradient(to top, rgba(230,220,210,.3), transparent); animation: steam-rise 7s ease-in-out infinite; }
+.steam { position: absolute; left: 1450px; top: 490px; width: 100px; height: 200px; z-index: 21; pointer-events: none; filter: blur(3px); opacity: .9; }
+.steam i { position: absolute; bottom: 0; width: 10px; height: 80px; border-radius: 50%; background: linear-gradient(to top, rgba(235,225,215,.45), transparent); animation: steam-rise 7s ease-in-out infinite; }
 .steam i:nth-child(1) { left: 18%; animation-delay: 0s; }
 .steam i:nth-child(2) { left: 48%; animation-delay: 2.2s; height: 100px; }
 .steam i:nth-child(3) { left: 72%; animation-delay: 4.4s; height: 70px; }
@@ -1139,3 +1127,31 @@ body.modal-open .ui-peek { display: none; }
   cursor: pointer;
 }
 .dlg-hide:hover { color: var(--amber-soft); border-color: rgba(224,164,90,.35); }
+.mirror-neon { animation: mirror-neon 9s ease-in-out infinite alternate; }
+@keyframes mirror-neon { 0% { opacity: .3; } 45% { opacity: .42; } 100% { opacity: .26; } }
+.folder-paper { animation: paper-breathe 11s ease-in-out infinite alternate; }
+@keyframes paper-breathe { 0% { transform: rotate(-2.4deg) translateY(0); } 100% { transform: rotate(-1.7deg) translateY(-1px); } }
+.wall-clock-second { transform-origin: 0 0; animation: clock-tick 60s steps(60) infinite; }
+@keyframes clock-tick { to { transform: rotate(360deg); } }
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url('/assets/textures/noise.png');
+  background-size: 160px 160px;
+  image-rendering: pixelated;
+}
+/* монета: чуть заметнее */
+.scene-object[data-id='coin'] img {
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.55)) drop-shadow(0 0 8px rgba(255, 200, 90, .35)) brightness(1.15) saturate(1.1);
+}
+.object-chip[data-id='coin'] img { filter: drop-shadow(0 0 4px rgba(255,200,90,.4)); }
+
+/* мобильная производительность */
+@media (max-width: 860px) {
+  .dust, .steam { display: none; }
+  .noise { opacity: .03; }
+  .scanlines { opacity: .25; }
+}

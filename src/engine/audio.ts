@@ -35,14 +35,14 @@ export class AudioEngine {
       if (!Ctor) return;
       this.ctx = new Ctor();
       this.master = this.ctx.createGain();
-      this.master.gain.value = this.muted ? 0 : 0.9;
+      this.master.gain.value = this.muted ? 0 : 0.55;
       this.master.connect(this.ctx.destination);
       await this.ctx.resume();
 
       void this.loadManifest();
       await Promise.all([
-        this.loadLoop('/assets/audio/room-tone.ogg', 0.14),
-        this.loadLoop('/assets/audio/lamp-hum.ogg', 0.22),
+        this.loadLoop('/assets/audio/room-tone.ogg', 0.06),
+        this.loadLoop('/assets/audio/lamp-hum.ogg', 0.08),
       ]);
     } catch {
       /* звук не критичен: сцена остаётся читаемой */
@@ -85,7 +85,7 @@ export class AudioEngine {
     if (this.master && this.ctx) {
       const t = this.ctx.currentTime;
       this.master.gain.cancelScheduledValues(t);
-      this.master.gain.setTargetAtTime(muted ? 0 : 0.9, t, 0.08);
+      this.master.gain.setTargetAtTime(muted ? 0 : 0.55, t, 0.08);
     }
     if (muted && this.currentClip) {
       this.currentClip.pause();
@@ -152,11 +152,11 @@ export class AudioEngine {
     if (now - this.lastBlip < 45) return;
     this.lastBlip = now;
     if (speaker === 'agent') {
-      this.tone(92, 0.06, 'square', 0.045, -8);
-      setTimeout(() => this.tone(84, 0.05, 'square', 0.03, -4), 55);
+      this.tone(92, 0.06, 'square', 0.025, -8);
+      setTimeout(() => this.tone(84, 0.05, 'square', 0.016, -4), 55);
     } else if (speaker === 'andre') {
-      this.tone(310, 0.07, 'sine', 0.04, 18);
-      setTimeout(() => this.tone(330, 0.06, 'sine', 0.03, 10), 60);
+      this.tone(310, 0.07, 'sine', 0.022, 18);
+      setTimeout(() => this.tone(330, 0.06, 'sine', 0.016, 10), 60);
     }
   }
 

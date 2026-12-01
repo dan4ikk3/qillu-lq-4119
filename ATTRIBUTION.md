@@ -8,6 +8,8 @@
 
 ## Спрайты и текстуры
 
+Заголовки бланков дополнительно обработаны: белый фон удалён, изображения переведены в «чернильный» вид и сохранены как настоящие PNG с альфа-каналом (`*-ink.png`).
+
 | Файл в проекте | Исходный путь |
 |---|---|
 | `wall-concrete.png` | `Resources/Textures/Structures/Walls/concrete.rsi/full.png` |
@@ -27,10 +29,10 @@
 | `plant.png` | `Resources/Textures/Structures/Furniture/potted_plants.rsi/plant-05.png` |
 | `dirtlight.png` | `Resources/Textures/Decals/dirty.rsi/dirtlight.png` |
 | `qillu-mark.png` | `Resources/Textures/_Lust/Clothing/Neck/Misc/pins.rsi/qillu.png` |
-| `header-legal.png` | `Resources/Textures/_Lust/CopyMachine/paper_headers.rsi/qillu_form_header_just.png` |
-| `header-invest.png` | `Resources/Textures/_Lust/CopyMachine/paper_headers.rsi/qillu_form_header_sec_investig.png` |
-| `header-med.png` | `Resources/Textures/_Lust/CopyMachine/paper_headers.rsi/qillu_form_header_med.png` |
-| `header-court.png` | `Resources/Textures/_Lust/CopyMachine/paper_headers.rsi/qillu_form_header_court.png` |
+| `header-legal-ink.png` | `Resources/Textures/_Lust/CopyMachine/paper_headers.rsi/qillu_form_header_just.png` |
+| `header-invest-ink.png` | `Resources/Textures/_Lust/CopyMachine/paper_headers.rsi/qillu_form_header_sec_investig.png` |
+| `header-med-ink.png` | `Resources/Textures/_Lust/CopyMachine/paper_headers.rsi/qillu_form_header_med.png` |
+| `header-court-ink.png` | `Resources/Textures/_Lust/CopyMachine/paper_headers.rsi/qillu_form_header_court.png` |
 | `folder-base.png`, `folder-trim.png`, `folder-paper.png` | `Resources/Textures/_Lust/Objects/Misc/folder_qillu.rsi/` |
 
 ## Звук

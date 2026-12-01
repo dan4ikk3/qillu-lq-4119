@@ -26,7 +26,7 @@ app.innerHTML =
   '<div class="viewport" id="viewport">' +
   '<div class="world" id="world">' +
   '<div class="layer layer-back"><div class="wall-tex"></div>' + roomMarkup() + '</div>' +
-  '<div class="layer layer-mid"><div class="andre-shadow"><img src="/assets/textures/andre-reference.png" alt=""></div></div>' +
+  '<div class="layer layer-mid"><div class="andre-shadow"><img src="/assets/textures/andre-shadow.png" alt=""></div></div>' +
   '<div class="layer layer-fore">' + tableMarkup() + '<div class="steam"><i></i><i></i><i></i></div><div class="table-objects" id="objects"></div>' +
   '<div class="lamp-wrap">' + lampMarkup() + '</div></div>' +
   '<div class="layer layer-light"><div class="lamp-glow"></div><div class="cold-fill"></div>' +
@@ -34,7 +34,7 @@ app.innerHTML =
   '<div class="table-pool"></div><div class="blood-stain"></div><div class="vignette"></div></div>' +
   '<canvas id="dust" class="dust" width="1600" height="900"></canvas>' +
   '</div></div>' +
-  '<canvas id="grain" class="grain-canvas" width="320" height="180"></canvas>' +
+  '<div class="noise"></div>' +
   '<div class="scanlines"></div>' +
   '<header class="hud is-hidden" id="hud">' +
   '<div class="hud-brand"><img src="/assets/textures/qillu-mark.png" alt="Qillu">' +
@@ -56,7 +56,7 @@ app.innerHTML =
   '<section class="dialogue" id="dialogue" role="log" aria-live="polite">' +
   '<div class="dlg-top"><div class="dlg-speaker agent"><span class="pip"></span><span></span></div>' +
   '<div class="dlg-mood"></div><div class="dlg-spacer"></div>' +
-  '<button class="dlg-hide" type="button" aria-label="Скрыть интерфейс" title="Скрыть интерфейс (H)">—</button>' +
+  '<button class="dlg-hide" id="dlgHide" type="button" aria-label="Скрыть интерфейс" title="Скрыть интерфейс (H)">—</button>' +
   '<button class="dlg-audio" type="button" aria-label="Повторить реплику">' +
   '<span class="wave"><i></i><i></i><i></i><i></i></span><span class="audio-label">ПОВТОРИТЬ</span></button></div>' +
   '<div class="dlg-cue is-hidden"></div>' +
@@ -76,7 +76,6 @@ app.innerHTML =
 const viewport = document.getElementById('viewport')!;
 const world = document.getElementById('world')!;
 const dust = document.getElementById('dust') as HTMLCanvasElement;
-const grain = document.getElementById('grain') as HTMLCanvasElement;
 const dialogueEl = document.getElementById('dialogue')!;
 const hudEl = document.getElementById('hud')!;
 const objectTray = document.getElementById('objectTray')!;
@@ -87,7 +86,7 @@ const endingRoot = document.getElementById('endingRoot')!;
 
 const audio = new AudioEngine();
 const modal = new ModalManager(modalRoot);
-const scene = new Scene(viewport, world, dust, grain);
+const scene = new Scene(viewport, world, dust);
 let settings: Settings = loadSettings();
 scene.setReducedMotion(settings.reducedMotion);
 document.body.classList.toggle('reduced-motion', settings.reducedMotion);
@@ -137,6 +136,7 @@ function applySettings(next: Settings, persist = true): void {
   if (persist) saveSettings(settings);
   audio.setMuted(settings.muted);
   audio.setVoice(settings.voice);
+  scene.setParallax(settings.parallax);
   dialogueUi.setReduced(settings.reducedMotion);
   dialogueUi.setSpeed(settings.textSpeed);
   scene.setReducedMotion(settings.reducedMotion);
@@ -520,6 +520,7 @@ class Game {
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'object-chip';
+      chip.dataset.id = obj.id;
       chip.innerHTML =
         (obj.id === 'dossier'
           ? '<img src="/assets/textures/folder-icon.png" alt="">'

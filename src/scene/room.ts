@@ -90,7 +90,7 @@ export function roomMarkup(): string {
     <rect x="124" y="154" width="332" height="240" fill="url(#r-glass)"/>
     <rect x="124" y="154" width="332" height="240" fill="url(#r-mirror-glow)" opacity=".9"/>
     <!-- отражение неоновой вывески -->
-    <g opacity=".38" filter="url(#r-blur)">
+    <g class="mirror-neon" opacity=".32">
       <path d="M214 330 L214 252 L246 252 L246 330 Z" fill="#c74b9b"/>
       <path d="M256 330 L256 224 L288 224 L288 330 Z" fill="#7a4bd1"/>
       <path d="M298 330 L298 268 L330 268 L330 330 Z" fill="#c74b9b"/>
@@ -119,14 +119,6 @@ export function roomMarkup(): string {
     <rect x="4" y="82" width="88" height="4" fill="#05070a"/>
   </g>
 
-  <!-- камера -->
-  <g transform="translate(1418 70)">
-    <path d="M18 0 V26" stroke="#2b333c" stroke-width="4"/>
-    <image href="./assets/textures/camera.png" width="72" height="72" style="image-rendering:pixelated" opacity=".9"/>
-    <circle cx="54" cy="18" r="3" fill="#ff3b3b" class="led-blink"/>
-    <circle cx="54" cy="18" r="7" fill="#ff3b3b" opacity=".18"/>
-  </g>
-
   <!-- дверь: тяжёлый шлюз, настоящие текстуры -->
   <g class="door-zone">
     <rect x="1214" y="98" width="330" height="454" rx="3" fill="#05070a" stroke="#2a333c" stroke-width="2"/>
@@ -145,19 +137,12 @@ export function roomMarkup(): string {
     <path d="M1240 300 H1518" stroke="#1a2128" stroke-width="2" opacity=".55"/>
     <!-- блик и грязь -->
     <path d="M1250 136 C1330 170 1440 150 1508 190" stroke="#9fb3c0" stroke-width="1" opacity=".08" fill="none"/>
-    <image href="/assets/textures/dirtlight.png" x="1240" y="124" width="278" height="402" opacity=".16" style="mix-blend-mode:overlay"/>
+    <image href="/assets/textures/dirtlight.png" x="1240" y="124" width="278" height="402" opacity=".16" />
     <!-- простая служебная табличка без логотипа -->
     <g transform="translate(1262 148)" opacity=".5">
       <rect width="104" height="30" rx="2" fill="#0b0e12" stroke="#2f3942" stroke-width="1"/>
       <text x="9" y="13" font-family="monospace" font-size="6" fill="#7c8792" letter-spacing="1">AIRLOCK 04</text>
       <text x="9" y="24" font-family="monospace" font-size="5" fill="#58636d" letter-spacing="1">AUTHORIZED PERSONNEL</text>
-    </g>
-    <!-- статус-панель -->
-    <g transform="translate(1262 466)">
-      <rect width="150" height="28" fill="#090c10" stroke="#39434d" stroke-width="1"/>
-      <circle cx="14" cy="14" r="3" fill="#ff4a4a" class="led-blink slow"/>
-      <circle cx="14" cy="14" r="6" fill="#ff4a4a" opacity=".16"/>
-      <text x="26" y="18" font-family="monospace" font-size="8" fill="#8b97a2" letter-spacing="1">LOCKED · 4-C</text>
     </g>
     <!-- номер и трафарет -->
     <text x="1408" y="486" font-family="monospace" font-size="26" fill="#5d6a75" opacity=".45" letter-spacing="4">4-C</text>
@@ -167,31 +152,24 @@ export function roomMarkup(): string {
     <path d="M1446 300 V380" stroke="#4c5864" stroke-width="2" stroke-linecap="round" opacity=".6"/>
   </g>
 
-  <!-- рубильник блокировки слева от двери -->
-  <g class="door-switch" transform="translate(1120 300)" opacity=".42">
-    <path d="M52 -20 V-52" stroke="#222a32" stroke-width="3" opacity=".65"/>
-    <rect x="-10" y="-10" width="112" height="128" rx="2" fill="#07090c" stroke="#1d242b" stroke-width="1.2"/>
-    <rect x="-5" y="-5" width="102" height="118" rx="1" fill="none" stroke="#10151a" stroke-width="1"/>
-    <g transform="translate(6 4)" opacity=".55">
-      <image href="/assets/textures/switch-frame.png" width="88" height="88" style="image-rendering:pixelated"/>
-      <image href="/assets/textures/switch-base.png" width="88" height="88" style="image-rendering:pixelated"/>
-      <image href="/assets/textures/switch-off.png" width="88" height="88" style="image-rendering:pixelated"/>
-      <image href="/assets/textures/switch-button.png" width="88" height="88" style="image-rendering:pixelated"/>
+  <!-- аналоговые часы -->
+  <g class="wall-clock" transform="translate(1176 110)">
+    <circle r="46" fill="#080b0e" stroke="#3a444e" stroke-width="3"/>
+    <circle r="39" fill="#0d1116" stroke="#202830" stroke-width="1"/>
+    <g stroke="#6d6a5f" stroke-width="1">
+      <path d="M0 -35 V-30"/><path d="M18 -30 L15 -26"/><path d="M30 -18 L26 -15"/>
+      <path d="M35 0 H30"/><path d="M30 18 L26 15"/><path d="M18 30 L15 26"/>
+      <path d="M0 35 V30"/><path d="M-18 30 L-15 26"/><path d="M-30 18 L-26 15"/>
+      <path d="M-35 0 H-30"/><path d="M-30 -18 L-26 -15"/><path d="M-18 -30 L-15 -26"/>
     </g>
-    <text x="0" y="108" font-family="monospace" font-size="6" fill="#5d6a75" letter-spacing="1" opacity=".7">DOOR LOCK</text>
-    <text x="0" y="118" font-family="monospace" font-size="5" fill="#46525c" letter-spacing="1" opacity=".6">БЛОКИРОВКА · PULL</text>
-    <circle cx="96" cy="102" r="2.5" fill="#7a3a3a" opacity=".7"/>
-    <path d="M-10 126 H102" stroke="#12171c" stroke-width="1" opacity=".8"/>
-  </g>
-
-
-
-  <!-- хронометр -->
-  <g transform="translate(1032 110)">
-    <rect width="150" height="44" rx="2" fill="#080b0e" stroke="#2e3841" stroke-width="1"/>
-    <text class="room-clock" x="12" y="30" font-family="monospace" font-size="24" fill="#e0a45a" letter-spacing="3">02:14</text>
-    <text x="104" y="18" font-family="monospace" font-size="7" fill="#6d6a5f" letter-spacing="1">STN TIME</text>
-    <circle cx="132" cy="30" r="2.5" fill="#e0a45a" opacity=".7"/>
+    <g class="wall-clock-hands">
+      <line class="wall-clock-hour" x1="0" y1="0" x2="0" y2="-20" stroke="#d9b07a" stroke-width="4" stroke-linecap="round" transform="rotate(67)"/>
+      <line class="wall-clock-minute" x1="0" y1="0" x2="0" y2="-30" stroke="#e8d5b8" stroke-width="2.4" stroke-linecap="round" transform="rotate(84)"/>
+      <line class="wall-clock-second" x1="0" y1="0" x2="0" y2="-32" stroke="#a35a5a" stroke-width="1" stroke-linecap="round" transform="rotate(168)"/>
+    </g>
+    <circle r="3" fill="#e0a45a"/>
+    <path d="M-28 -18 C-16 -32 16 -32 28 -18" stroke="#8fa6b5" stroke-width="1" fill="none" opacity=".12"/>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="6" fill="#5d6a75" letter-spacing="2">STN TIME</text>
   </g>
 
   <!-- служебный плакат -->
@@ -203,12 +181,6 @@ export function roomMarkup(): string {
     <text x="14" y="48" font-family="monospace" font-size="7" fill="#5e5268">ФОРМА ЗАБОТЫ</text>
     <rect x="14" y="56" width="62" height="2" fill="#5e5268" opacity=".5"/>
     <rect x="82" y="52" width="32" height="12" fill="#7a3fa4" opacity=".25"/>
-  </g>
-
-  <!-- маленькая деталь: стикер на раме зеркала -->
-  <g transform="translate(392 400) rotate(4)" opacity=".65">
-    <rect width="58" height="16" fill="#151018" stroke="#3a2440" stroke-width=".5"/>
-    <text x="5" y="11" font-family="monospace" font-size="6" fill="#9a7bb0" letter-spacing="1">NO FUTURE</text>
   </g>
 
   <!-- растение у двери (силуэт) -->
@@ -238,8 +210,13 @@ export function tableMarkup(): string {
       <stop offset="1" stop-color="#0c0806"/>
     </linearGradient>
     <linearGradient id="t-front" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#22150d"/>
+      <stop offset="0" stop-color="#3a2417"/>
       <stop offset="1" stop-color="#050302"/>
+    </linearGradient>
+    <linearGradient id="t-depth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.65" stop-color="#000" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".62"/>
     </linearGradient>
     <radialGradient id="t-spot" cx="0.46" cy="0.12" r="0.62">
       <stop offset="0" stop-color="#ffd9a0" stop-opacity=".5"/>
@@ -247,19 +224,15 @@ export function tableMarkup(): string {
       <stop offset="1" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
     <filter id="t-blur"><feGaussianBlur stdDeviation="6"/></filter>
+    <pattern id="t-wood" width="160" height="160" patternUnits="userSpaceOnUse">
+      <image href="/assets/textures/dirtlight.png" width="160" height="160" style="image-rendering:pixelated"/>
+    </pattern>
   </defs>
 
-  <!-- столешница: ровная, с лёгкой перспективой -->
-  <path d="M210 520 H1390 L1432 800 H168 Z" fill="url(#t-top)"/>
-  <path d="M210 520 H1390 L1432 800 H168 Z" fill="url(#t-spot)" opacity=".9"/>
-  <!-- кромка -->
-  <path d="M168 800 H1432 L1408 856 H192 Z" fill="url(#t-edge)"/>
-  <path d="M168 800 H1432" stroke="#a8784a" stroke-width="2" opacity=".35"/>
-  <!-- передняя панель -->
-  <path d="M192 856 H1408 L1388 900 H212 Z" fill="url(#t-front)"/>
-  <path d="M192 856 H1408" stroke="#3a2517" stroke-width="2" opacity=".7"/>
-
-  <!-- текстура дерева -->
+  <!-- широкий ровный стол -->
+  <path d="M70 500 H1530 L1580 840 H20 Z" fill="url(#t-top)"/>
+  <path d="M70 500 H1530 L1580 840 H20 Z" fill="url(#t-spot)" opacity=".9"/>
+  <!-- древесные волокна -->
   <g opacity=".32" stroke="#a5774a" fill="none">
     <path d="M206 542 C480 534 1080 546 1398 538" stroke-width="1"/>
     <path d="M198 570 C480 562 1100 574 1408 566" stroke-width=".8"/>
@@ -281,22 +254,11 @@ export function tableMarkup(): string {
     <path d="M700 700 L780 690"/>
   </g>
 
-  <!-- объём: фаска дальней кромки -->
-  <path d="M210 520 H1390 L1404 538 H196 Z" fill="#7a5432" opacity=".55"/>
-  <path d="M196 538 H1404" stroke="#120b07" stroke-width="3" opacity=".8"/>
-  <path d="M210 520 H1390" stroke="#c79a63" stroke-width="1" opacity=".35"/>
-  <path d="M196 538 H1404" stroke="#2a1a10" stroke-width="1" opacity=".7"/>
-
-  <!-- объём: боковые кромки и тень под столом -->
-  <ellipse cx="800" cy="846" rx="690" ry="54" fill="#000" opacity=".55" filter="url(#t-blur)"/>
-  <path d="M210 520 L168 800 L154 806 L198 526 Z" fill="#2a1a10"/>
-  <path d="M1390 520 L1432 800 L1446 806 L1402 526 Z" fill="#1a100a"/>
-  <path d="M168 800 H1432 L1418 818 H182 Z" fill="#5a3a22" opacity=".5"/>
-  <path d="M182 818 H1418 L1408 856 H192 Z" fill="url(#t-front)"/>
-  <path d="M182 818 H1418" stroke="#9a7048" stroke-width="1" opacity=".45"/>
-
   <!-- тень от лампы -->
   <ellipse cx="800" cy="604" rx="360" ry="86" fill="#ffd9a0" opacity=".07" filter="url(#t-blur)"/>
+
+  <!-- древесные волокна -->
+  <path d="M70 500 H1530 L1580 840 H20 Z" fill="url(#t-wood)" opacity=".18" style="mix-blend-mode:overlay"/>
 
   <!-- блик по кромке -->
   <path d="M180 512 C500 496 1100 512 1430 500" stroke="#e7b77b" stroke-width="1.5" opacity=".18"/>
