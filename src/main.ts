@@ -169,6 +169,8 @@ function summary(): { hasSave: boolean; chapter: string; clock: string; trustLab
 class Game {
   private lastHub = 'hub1';
   private returnNode: string | null = null;
+  private returnTarget: string | null = null;
+  private returnLineShown = false;
   private started = false;
   private currentId = '';
   private inputLocked = false;
@@ -181,6 +183,8 @@ class Game {
 
   private showTitle(): void {
     this.inputLocked = false;
+    this.returnLineShown = false;
+    this.returnTarget = null;
     title.show(summary());
     hud.setVisible(false);
     dialogueUi.setVisible(false);
@@ -210,6 +214,8 @@ class Game {
     dialogueUi.setVisible(true);
     this.started = true;
     this.inputLocked = false;
+    this.returnLineShown = false;
+    this.returnTarget = null;
     this.lastHub = 'hub1';
     this.returnNode = null;
     void audio.init();
@@ -332,16 +338,23 @@ class Game {
   goTo(id: string): void {
     let returning = false;
     if (id === '@return') {
-      let base = this.returnNode ?? this.lastHub;
-      if (base.startsWith('obj_') || !dialogue.nodes[base]) base = this.lastHub;
-      const baseNode = dialogue.nodes[base];
-      const alreadySeen = state.data.seen.includes(base);
-      if (alreadySeen && baseNode && !baseNode.choices?.length && baseNode.next && baseNode.next !== '@return' && !baseNode.next.startsWith('obj_')) {
-        id = baseNode.next;
-      } else {
-        id = base;
-      }
       returning = true;
+      if (this.returnLineShown && this.returnTarget) {
+        id = this.returnTarget;
+        this.returnLineShown = false;
+        this.returnTarget = null;
+      } else {
+        let base = this.returnNode ?? this.lastHub;
+        if (base.startsWith('obj_') || !dialogue.nodes[base]) base = this.lastHub;
+        const baseNode = dialogue.nodes[base];
+        const alreadySeen = state.data.seen.includes(base);
+        if (alreadySeen && baseNode && !baseNode.choices?.length && baseNode.next && baseNode.next !== '@return' && !baseNode.next.startsWith('obj_')) {
+          base = baseNode.next;
+        }
+        this.returnTarget = base;
+        this.returnLineShown = true;
+        id = 'back_to_topic';
+      }
     }
     if (returning) this.returnNode = null;
     const node = dialogue.nodes[id];
@@ -449,7 +462,7 @@ class Game {
   private picking = false;
 
   openObject(obj: SceneObject): void {
-    if (!this.started || this.inputLocked || this.picking || modal.isOpen() || document.body.classList.contains('ending-open') || scene.suppressedClick()) return;
+    if (!this.started || this.inputLocked || this.returnLineShown || this.picking || modal.isOpen() || document.body.classList.contains('ending-open') || scene.suppressedClick()) return;
     const btn = document.querySelector<HTMLElement>('.scene-object[data-id="' + obj.id + '"]');
     if (!btn) {
       if (obj.id === 'dossier') {

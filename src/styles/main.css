@@ -1155,3 +1155,19 @@ body.modal-open .hud *,
 body.modal-open .dialogue * { pointer-events: none !important; }
 body.modal-open .hud,
 body.modal-open .dialogue { pointer-events: none !important; }
+/* ── нельзя выделять картинки и элементы сцены ─────────────── */
+img, svg, canvas {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+.viewport, .hud, .scene-object, .object-chip, .inspect-stage,
+.inspect-tag, .inspect-scale, .dossier-sidebar, .dossier-head,
+.page-tabs, .page-tab, .title-screen, .title-actions,
+.dlg-top, .choices, .object-tray, .modal-close, .btn, button {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dlg-text, .inspect-text, .dossier-book, .dossier-book * { user-select: text; -webkit-user-select: text; }
+::selection { background: rgba(224, 164, 90, .35); color: #fff; }

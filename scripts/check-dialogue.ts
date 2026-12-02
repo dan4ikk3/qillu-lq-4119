@@ -33,6 +33,7 @@ for (const h of hooks) if (!ids.has(h)) errors.push('missing object hook node: '
 
 const seen = new Set<string>();
 const stack = [dialogue.start, ...hooks];
+if (dialogue.nodes.back_to_topic) stack.push('back_to_topic');
 while (stack.length) {
   const id = stack.pop()!;
   if (seen.has(id) || !ids.has(id)) continue;

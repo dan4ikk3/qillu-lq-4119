@@ -179,6 +179,13 @@ const nodes: DialogueNode[] = [
     ],
   },
 
+  {
+    id: 'back_to_topic',
+    speaker: 'agent',
+    text: 'Вернёмся к основной теме.',
+    next: '@return',
+  },
+
   // ПРОШЛОЕ
   {
     id: 'origin_1',
