@@ -25,6 +25,8 @@ export interface DossierPage {
   header: HeaderKind;
   unlockedByDefault?: boolean;
   unlock?: Requirement;
+  /** Минимум завершённых тем, прежде чем страница появится. */
+  minTopics?: number;
   hint?: string;
   render: (s: GameState) => DossierSection[];
 }
@@ -105,7 +107,7 @@ export const DOSSIER_PAGES: DossierPage[] = [
         ? [{ kind: 'note' as const, label: 'ДОПОЛНЕНО · ПРОИСХОЖДЕНИЕ', text: 'СССП. Большая семья, четверо детей. Дом не дворец, но и не барак. Воспитывали дисциплину и установку «держать удар». Сестра — Анна, погибла больше года назад. В 3021 г. — гражданство ТСФ по контракту.' }]
         : []),
       ...(s.hasFlag('qillu_done')
-        ? [{ kind: 'note' as const, label: 'ДОПОЛНЕНО · ХАРАКТЕР', text: 'Работает по собственному кодексу. Не жертвует людьми ради цифр отчётности. Хочет подняться выше — не из тщеславия, а чтобы решения не отменял кто-то другой.' }]
+        ? [{ kind: 'note' as const, label: 'ДОПОЛНЕНО · ХАРАКТЕР', text: 'Работает по собственному кодексу. Не жертвует людьми ради сухих цифр. Хочет подняться выше — не из тщеславия, а чтобы решения не отменял кто-то другой.' }]
         : []),
     ],
   },
@@ -115,8 +117,9 @@ export const DOSSIER_PAGES: DossierPage[] = [
     title: 'Здоровье',
     subtitle: 'МЕДИЦИНСКАЯ КАРТА · КОПИЯ',
     header: 'med',
-    unlock: { anyFlags: ['pills_seen', 'health_known', 'helped_wound', 'wound_ignored'] },
-    hint: 'Осмотрите флакон с лекарством или спросите о здоровье.',
+    unlock: { flags: ['health_known'] },
+    minTopics: 2,
+    hint: 'Нужно больше оснований: здоровье и ход беседы.',
     render: (s) => [
       {
         kind: 'fields',
@@ -153,8 +156,9 @@ export const DOSSIER_PAGES: DossierPage[] = [
     title: 'Карьера',
     subtitle: 'ПРОФЕССИОНАЛЬНЫЙ ПУТЬ',
     header: 'legal',
-    unlock: { anyFlags: ['nt_done', 'pen_seen'] },
-    hint: 'Спросите о NanoTrasen или осмотрите ручку на столе.',
+    unlock: { flags: ['nt_done'] },
+    minTopics: 2,
+    hint: 'Нужно больше оснований: NanoTrasen и ещё хотя бы одна тема.',
     render: (s) => [
       {
         kind: 'timeline',
@@ -173,14 +177,14 @@ export const DOSSIER_PAGES: DossierPage[] = [
       {
         kind: 'text',
         title: 'ПРИНЦИПЫ',
-        body: 'В работе руководствуется собственным кодексом. Не жертвует людьми ради цифр отчётности. Не идёт на сомнительные уступки, даже если это бьёт по ней самой. Коллеги ценят за твёрдость и умение держать ситуацию под контролем; руководство — опасается несговорчивости.',
+        body: 'В работе руководствуется собственным кодексом. Не жертвует людьми ради сухих цифр. Не идёт на сомнительные уступки, даже если это бьёт по ней самой. Коллеги ценят за твёрдость и умение держать ситуацию под контролем; руководство — опасается несговорчивости.',
       },
       { kind: 'note', label: 'ПОМЕТКА', text: 'На ручке, которой субъект подписывает документы, выгравировано «LQ-3018». Чернила — синие, производства NanoTrasen. Она не меняла стержень три года.' },
       ...(s.hasFlag('nt_done')
-        ? [{ kind: 'note' as const, label: 'ДОПОЛНЕНО · NANOTRASEN', text: 'Станционный адвокат. Ушла, упёршись в потолок: повышение означало бы работу без людей. В отчёте — «по собственному желанию».' }]
+        ? [{ kind: 'note' as const, label: 'ДОПОЛНЕНО · NANOTRASEN', text: 'Станционный адвокат. Ушла, упёршись в потолок: повышение означало бы работу без людей. В записях — «по собственному желанию».' }]
         : []),
       ...(s.hasFlag('qillu_done')
-        ? [{ kind: 'note' as const, label: 'ДОПОЛНЕНО · QILLU', text: 'Юридический департамент, сектор Qillu. Защищает персонал от цифр отчётности. Готовится к должности начальника отдела.' }]
+        ? [{ kind: 'note' as const, label: 'ДОПОЛНЕНО · QILLU', text: 'Юридический департамент, сектор Qillu. Защищает персонал от сухих цифр. Готовится к должности начальника отдела.' }]
         : []),
     ],
   },
@@ -190,8 +194,9 @@ export const DOSSIER_PAGES: DossierPage[] = [
     title: 'Семья',
     subtitle: 'БЛИЖАЙШЕЕ ОКРУЖЕНИЕ',
     header: 'court',
-    unlock: { anyFlags: ['photo_seen', 'family_known'] },
-    hint: 'Осмотрите фотографию на столе.',
+    unlock: { flags: ['family_known'] },
+    minTopics: 3,
+    hint: 'Нужно больше оснований: семья и несколько тем.',
     render: (s) => [
       {
         kind: 'fields',
@@ -225,7 +230,8 @@ export const DOSSIER_PAGES: DossierPage[] = [
     subtitle: 'ПРОЦЕДУРА ДОПУСКА · LQ-4119',
     header: 'invest',
     unlock: { flags: ['incident_page'] },
-    hint: 'Перейдите к аттестационной беседе.',
+    minTopics: 3,
+    hint: 'Продолжайте беседу.',
     render: (s) => [
       {
         kind: 'fields',
@@ -279,6 +285,7 @@ export const DOSSIER_PAGES: DossierPage[] = [
     subtitle: 'РАБОЧАЯ ЗАПИСКА АГЕНТА',
     header: 'invest',
     unlock: { flags: ['analysis_page'] },
+    minTopics: 3,
     hint: 'Продолжите беседу.',
     render: (s) => {
       const evidence = ['photo_seen', 'pills_seen', 'pen_seen', 'id_seen', 'coin_seen', 'mug_seen', 'briefcase_seen'].filter((f) => s.hasFlag(f)).length;
@@ -314,6 +321,7 @@ export const DOSSIER_PAGES: DossierPage[] = [
     title: 'Приложение',
     subtitle: 'ОПИСЬ И ПОДПИСИ',
     header: 'legal',
+    unlockedByDefault: true,
     render: (s) => {
       const items: Array<[string, string, string]> = [
         ['01', 'Личное досье LQ-4119', 'Передано субъектом'],

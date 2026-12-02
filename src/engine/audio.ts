@@ -19,6 +19,7 @@ export class AudioEngine {
   private loops: AudioBufferSourceNode[] = [];
   private manifest: AudioManifest = { version: 1, lines: {} };
   private lastBlip = 0;
+  private lastType = 0;
   private currentClip: HTMLAudioElement | null = null;
   muted = false;
   voice = true;
@@ -146,6 +147,29 @@ export class AudioEngine {
   }
 
   /** Короткий «голосовой» сигнал, различимый по персонажам. */
+  typeTick(): void {
+    if (!this.ctx || !this.master || this.muted) return;
+    const now = performance.now();
+    if (now - this.lastType < 48) return;
+    this.lastType = now;
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.value = 900;
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(1180 + Math.random() * 260, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.011, t + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.master);
+    osc.start(t);
+    osc.stop(t + 0.03);
+  }
+
   blip(speaker: Speaker): void {
     if (!this.voice || !this.ctx || this.muted) return;
     const now = performance.now();

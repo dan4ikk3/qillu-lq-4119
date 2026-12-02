@@ -493,6 +493,10 @@
   max-width: 300px;
   image-rendering: pixelated;
   filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.7)) saturate(0.95) brightness(1.02);
+}
+.inspect-visual > img,
+.inspect-visual .photo-card,
+.inspect-visual .folder-stack {
   animation: inspect-float 6s ease-in-out infinite;
 }
 @keyframes inspect-float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1deg); } }

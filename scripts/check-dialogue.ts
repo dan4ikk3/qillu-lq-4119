@@ -18,6 +18,12 @@ for (const node of allNodes) {
   }
 }
 
+for (const node of allNodes) {
+  if (!node.next && !(node.choices?.length) && !node.ending) {
+    errors.push('dead end without next/choices/ending: ' + node.id);
+  }
+}
+
 for (const [from, to] of targets) {
   if (to !== '@return' && !ids.has(to)) errors.push(from + ' -> missing node ' + to);
 }

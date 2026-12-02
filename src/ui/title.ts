@@ -31,7 +31,7 @@ export class TitleUI {
       '<div class="title-inner">' +
       '<div class="title-eyebrow">ИНТЕРАКТИВНАЯ СЦЕНА · SPACE STATION 14 / LUST STATION</div>' +
       '<h1 class="title-h1">ДОПРОС<span>Личное дело LQ-4119 · Андре Люсайн</span></h1>' +
-      '<p class="title-sub">Один стол. Одна лампа. Досье, в котором больше правды, чем в отчёте.<br>' +
+      '<p class="title-sub">Один стол. Одна лампа. Досье, в котором больше правды, чем в бумагах.<br>' +
       'До шести утра вы должны решить, рекомендовать ли её на должность.</p>' +
       '<div class="title-actions">' +
       (summary.hasSave

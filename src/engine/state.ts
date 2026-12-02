@@ -137,6 +137,11 @@ export class GameState {
     return flags.some((f) => this.hasFlag(f));
   }
 
+  topicCount(): number {
+    const topics = ['origin_done', 'nt_done', 'qillu_done', 'health_known', 'family_known', 'hair_done', 'fear_done'];
+    return topics.filter((f) => this.hasFlag(f)).length;
+  }
+
   addFlags(flags: string[] | undefined): void {
     if (!flags?.length) return;
     for (const f of flags) {

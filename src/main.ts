@@ -32,9 +32,10 @@ app.innerHTML =
   '<div class="lamp-wrap">' + lampMarkup() + '</div></div>' +
   '<div class="layer layer-light"><div class="lamp-glow"></div><div class="cold-fill"></div>' +
   '<div class="light-cone light-cone-edge"></div><div class="light-cone"></div>' +
-  '<div class="table-pool"></div><div class="blood-stain"></div><div class="vignette"></div></div>' +
+  '<div class="table-pool"></div><div class="blood-stain"></div></div>' +
   '<canvas id="dust" class="dust" width="1600" height="900"></canvas>' +
   '</div></div>' +
+  '<div class="vignette"></div>' +
   '<div class="noise"></div>' +
   '<div class="scanlines"></div>' +
   '<header class="hud is-hidden" id="hud">' +
@@ -97,6 +98,7 @@ const dialogueUi = new DialogueUI(dialogueEl, {
   onChoice: (choice) => game.choose(choice),
   onContinue: () => game.advance(),
   onReplay: () => game.replay(),
+  onType: () => audio.typeTick(),
 });
 const dossier = new DossierUI(modal, state, audio);
 const inspectUi = new InspectUI(modal, state, audio, {
@@ -282,9 +284,19 @@ class Game {
     return out;
   }
 
-  private applyUnlocks(ids: string[] | undefined): void {
-    if (!ids?.length) return;
-    const added = state.unlockPages(ids);
+  private applyUnlocks(_ids: string[] | undefined): void {
+    this.refreshDossier();
+  }
+
+  private refreshDossier(): void {
+    const topics = state.topicCount();
+    const ready = DOSSIER_PAGES.filter((page) =>
+      !state.pageUnlocked(page.id) &&
+      (page.unlockedByDefault || (page.unlock ? state.meets(page.unlock) : false)) &&
+      topics >= (page.minTopics ?? 0)
+    ).map((page) => page.id);
+    if (!ready.length) return;
+    const added = state.unlockPages(ready);
     if (!added.length) return;
     dossier.noteUnlocked(added);
     hud.setDossierBadge(dossier.unreadCount());
@@ -320,10 +332,11 @@ class Game {
   goTo(id: string): void {
     let returning = false;
     if (id === '@return') {
-      const base = this.returnNode ?? this.lastHub;
+      let base = this.returnNode ?? this.lastHub;
+      if (base.startsWith('obj_') || !dialogue.nodes[base]) base = this.lastHub;
       const baseNode = dialogue.nodes[base];
       const alreadySeen = state.data.seen.includes(base);
-      if (alreadySeen && baseNode && !baseNode.choices?.length && baseNode.next && baseNode.next !== '@return') {
+      if (alreadySeen && baseNode && !baseNode.choices?.length && baseNode.next && baseNode.next !== '@return' && !baseNode.next.startsWith('obj_')) {
         id = baseNode.next;
       } else {
         id = base;
@@ -334,6 +347,7 @@ class Game {
     const node = dialogue.nodes[id];
     if (!node) {
       console.warn('Unknown node', id);
+      if (id !== this.lastHub && dialogue.nodes[this.lastHub]) this.goTo(this.lastHub);
       return;
     }
     this.currentId = id;
@@ -369,6 +383,7 @@ class Game {
     }, 1200);
 
     state.log(node.speaker, node.text);
+    this.refreshDossier();
     state.save();
   }
 
@@ -385,7 +400,9 @@ class Game {
     }
     if (node.ending) {
       this.showEnding(node.ending);
+      return;
     }
+    this.goTo(this.lastHub);
   }
 
   choose(choice: Choice): void {
@@ -423,7 +440,8 @@ class Game {
     if (state.data.usedHooks.includes(obj.id)) return;
     state.data.usedHooks.push(obj.id);
     state.save();
-    this.returnNode = this.currentId || this.lastHub;
+    const current = this.currentId;
+    this.returnNode = this.returnNode ?? (current.startsWith('obj_') ? this.lastHub : current || this.lastHub);
     modal.close();
     this.goTo(obj.hook);
   }

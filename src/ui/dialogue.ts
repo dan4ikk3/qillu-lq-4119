@@ -12,6 +12,7 @@ export interface DialogueCallbacks {
   onChoice: (choice: Choice) => void;
   onContinue: () => void;
   onReplay: () => void;
+  onType?: () => void;
 }
 
 const MOOD_LABELS: Record<Mood, string> = {
@@ -219,6 +220,7 @@ export class DialogueUI {
       const ch = plain[i] ?? '';
       i += 1;
       if (this.typedEl) this.typedEl.textContent = plain.slice(0, i);
+      if (ch.trim()) this.callbacks.onType?.();
       const delay = /[,.!?;:—]$/.test(ch) ? base + 55 : ch === '\n' ? base + 20 : base;
       this.typeTimer = window.setTimeout(step, delay);
     };
