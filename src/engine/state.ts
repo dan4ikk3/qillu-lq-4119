@@ -25,6 +25,8 @@ export interface SaveState {
   ending: EndingId | null;
   startedAt: number;
   clock: string;
+  hook: string | null;
+  hookReturn: string | null;
 }
 
 export interface Settings {
@@ -53,6 +55,8 @@ export function defaultSave(): SaveState {
     ending: null,
     startedAt: Date.now(),
     clock: '02:14',
+    hook: null,
+    hookReturn: null,
   };
 }
 

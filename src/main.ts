@@ -72,7 +72,7 @@ app.innerHTML =
   '<div class="toast-stack" id="toastStack"></div>' +
   '<button class="ui-peek" id="uiPeek" type="button">ПОКАЗАТЬ ИНТЕРФЕЙС · H</button>' +
   '<div id="modalRoot"></div>' +
-  '<div id="titleRoot"></div>' +
+  '<div class="title-screen" id="titleRoot"></div>' +
   '<div id="endingRoot"></div>';
 
 const viewport = document.getElementById('viewport')!;
@@ -171,9 +171,12 @@ class Game {
   private returnNode: string | null = null;
   private returnTarget: string | null = null;
   private returnLineShown = false;
+  private activeHook: string | null = null;
+  private hookReturn: string | null = null;
   private started = false;
   private currentId = '';
   private inputLocked = false;
+  private beginTimer = 0;
 
   constructor() {
     this.renderObjects();
@@ -182,9 +185,12 @@ class Game {
   }
 
   private showTitle(): void {
+    window.clearTimeout(this.beginTimer);
     this.inputLocked = false;
     this.returnLineShown = false;
     this.returnTarget = null;
+    this.activeHook = null;
+    this.hookReturn = null;
     title.show(summary());
     hud.setVisible(false);
     dialogueUi.setVisible(false);
@@ -209,23 +215,32 @@ class Game {
 
   private begin(fresh: boolean): void {
     title.hide();
-    hud.setVisible(true);
-    hud.setChapter(chapterOf(state));
-    dialogueUi.setVisible(true);
+    hud.setVisible(false);
+    dialogueUi.setVisible(false);
     this.started = true;
     this.inputLocked = false;
     this.returnLineShown = false;
     this.returnTarget = null;
+    this.activeHook = state.data.hook;
+    this.hookReturn = state.data.hookReturn;
     this.lastHub = 'hub1';
     this.returnNode = null;
+    this.inputLocked = true;
     void audio.init();
     applySettings(settings, false);
-    if (state.data.ending) {
-      this.showEnding(state.data.ending);
-      return;
-    }
-    const startId = fresh ? dialogue.start : state.data.nodeId;
-    this.goTo(dialogue.nodes[startId] ? startId : dialogue.start);
+    hud.setChapter(chapterOf(state));
+    window.clearTimeout(this.beginTimer);
+    this.beginTimer = window.setTimeout(() => {
+      this.inputLocked = false;
+      hud.setVisible(true);
+      dialogueUi.setVisible(true);
+      if (state.data.ending) {
+        this.showEnding(state.data.ending);
+        return;
+      }
+      const startId = fresh ? dialogue.start : state.data.nodeId;
+      this.goTo(dialogue.nodes[startId] ? startId : dialogue.start);
+    }, 620);
   }
 
   restart(): void {
@@ -278,6 +293,23 @@ class Game {
     }, 1000);
   }
 
+  private resolveStoryTarget(value: string): string {
+    let base = value;
+    if (base.startsWith('obj_') || !dialogue.nodes[base]) base = this.lastHub;
+    const node = dialogue.nodes[base];
+    if (
+      state.data.seen.includes(base) &&
+      node &&
+      !node.choices?.length &&
+      node.next &&
+      node.next !== '@return' &&
+      !node.next.startsWith('obj_')
+    ) {
+      return node.next;
+    }
+    return base;
+  }
+
   private pickChoices(node: DialogueNode): UiChoice[] {
     const out: UiChoice[] = [];
     (node.choices ?? []).forEach((choice, idx) => {
@@ -287,6 +319,13 @@ class Game {
       if (!met && !choice.lockHint) return;
       out.push({ choice, index: out.length, locked: !met });
     });
+    if (this.activeHook === node.id) {
+      out.push({
+        choice: { id: '__hook_exit', text: 'Вернёмся к делу.', tag: 'ПРОЦЕДУРА', tone: 'neutral', next: '@exit_hook' },
+        index: out.length,
+        locked: false,
+      });
+    }
     return out;
   }
 
@@ -337,21 +376,27 @@ class Game {
 
   goTo(id: string): void {
     let returning = false;
-    if (id === '@return') {
+    if (id === '@exit_hook') {
+      const target = this.hookReturn ?? this.resolveStoryTarget(this.returnNode ?? this.lastHub);
+      this.activeHook = null;
+      this.hookReturn = null;
+      state.data.hook = null;
+      state.data.hookReturn = null;
+      this.returnTarget = target;
+      this.returnLineShown = true;
+      this.returnNode = null;
+      id = 'back_to_topic';
+    } else if (id === '@return' && this.activeHook && dialogue.nodes[this.activeHook]) {
+      id = this.activeHook;
+      returning = true;
+    } else if (id === '@return') {
       returning = true;
       if (this.returnLineShown && this.returnTarget) {
         id = this.returnTarget;
         this.returnLineShown = false;
         this.returnTarget = null;
       } else {
-        let base = this.returnNode ?? this.lastHub;
-        if (base.startsWith('obj_') || !dialogue.nodes[base]) base = this.lastHub;
-        const baseNode = dialogue.nodes[base];
-        const alreadySeen = state.data.seen.includes(base);
-        if (alreadySeen && baseNode && !baseNode.choices?.length && baseNode.next && baseNode.next !== '@return' && !baseNode.next.startsWith('obj_')) {
-          base = baseNode.next;
-        }
-        this.returnTarget = base;
+        this.returnTarget = this.resolveStoryTarget(this.returnNode ?? this.lastHub);
         this.returnLineShown = true;
         id = 'back_to_topic';
       }
@@ -420,6 +465,12 @@ class Game {
 
   choose(choice: Choice): void {
     if (!this.started || this.inputLocked || modal.isOpen() || document.body.classList.contains('ending-open')) return;
+    if (choice.next === '@exit_hook') {
+      this.inputLocked = true;
+      window.setTimeout(() => { this.inputLocked = false; }, 180);
+      this.goTo('@exit_hook');
+      return;
+    }
     const node = dialogue.nodes[this.currentId];
     if (!node) return;
     this.inputLocked = true;
@@ -452,9 +503,14 @@ class Game {
     if (!obj.hook) return;
     if (state.data.usedHooks.includes(obj.id)) return;
     state.data.usedHooks.push(obj.id);
-    state.save();
     const current = this.currentId;
-    this.returnNode = this.returnNode ?? (current.startsWith('obj_') ? this.lastHub : current || this.lastHub);
+    const target = this.hookReturn ?? this.resolveStoryTarget(current || this.lastHub);
+    this.activeHook = obj.hook;
+    this.hookReturn = target;
+    this.returnNode = target;
+    state.data.hook = obj.hook;
+    state.data.hookReturn = target;
+    state.save();
     modal.close();
     this.goTo(obj.hook);
   }

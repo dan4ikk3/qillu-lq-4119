@@ -53,6 +53,6 @@ export class TitleUI {
     this.root.classList.add('is-leaving');
     window.setTimeout(() => {
       if (this.root.classList.contains('is-leaving')) this.root.innerHTML = '';
-    }, 950);
+    }, 700);
   }
 }
